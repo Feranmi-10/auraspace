@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraSpace | My Profile</title>
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #4361ee;
+    --primary-dark: #3a0ca3;
+    --primary-light: #4cc9f0;
+    --secondary: #7209b7;
+    --accent: #f72585;
+    
+    --success: #2ecc71;
+    --danger: #e74c3c;
+    --warning: #f39c12;
+    --info: #3498db;
+    
+    --light: #f8f9fa;
+    --gray: #6c757d;
+    --dark: #343a40;
+    --white: #ffffff;
+    
+    --border: #dee2e6;
+    --shadow: 0 2px 10px rgba(0,0,0,0.1);
+    --shadow-lg: 0 5px 20px rgba(0,0,0,0.15);
+    
+    --radius: 8px;
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+    color: var(--dark);
+    background-color: #f5f7fb;
+}
+.profile-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.profile-header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    border-radius: var(--radius);
+    padding: 40px;
+    color: var(--white);
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+.profile-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+    background-size: cover;
+}
+
+.profile-header-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.profile-avatar {
+    position: relative;
+}
+
+.avatar-large {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    font-weight: bold;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+}
+
+.edit-avatar {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background: var(--white);
+    color: var(--primary);
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow);
+}
+
+.profile-info h1 {
+    font-size: 2.2rem;
+    margin-bottom: 5px;
+}
+
+.profile-info p {
+    opacity: 0.9;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.profile-stats {
+    display: flex;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.profile-stat {
+    text-align: center;
+}
+
+.stat-count {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* ===== EDIT PROFILE ===== */
+.edit-profile-form {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 30px;
+    box-shadow: var(--shadow);
+    margin-bottom: 30px;
+}
+
+.form-section {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.form-section h3 {
+    margin-bottom: 20px;
+    color: var(--dark);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.bio-textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.social-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+.social-input {
+    position: relative;
+}
+
+.social-input i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gray);
+}
+
+.social-input input {
+    padding-left: 45px;
+}
+
+/* ===== CHECKBOX & RADIO ===== */
+.checkbox, .radio {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.checkbox input, .radio input {
+    width: auto;
+    margin: 0;
+}
+
+.checkbox span, .radio span {
+    font-weight: normal;
+}
+
+/* ===== UTILITIES ===== */
+.mt-1 { margin-top: 0.25rem; }
+.mt-2 { margin-top: 0.5rem; }
+.mt-3 { margin-top: 1rem; }
+.mt-4 { margin-top: 1.5rem; }
+.mt-5 { margin-top: 2rem; }
+
+.mb-1 { margin-bottom: 0.25rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-3 { margin-bottom: 1rem; }
+.mb-4 { margin-bottom: 1.5rem; }
+.mb-5 { margin-bottom: 2rem; }
+
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+
+.pulse {
+    animation: pulse 0.6s ease;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* ===== PROFILE AVATAR STYLES ===== */
+.profile-avatar {
+    position: relative;
+    display: inline-block;
+}
+
+.avatar-large {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+}
+
+.avatar-large img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+
+.avatar-large #avatarInitials {
+    font-size: 3rem;
+    font-weight: bold;
+    color: var(--white);
+    display: block;
+}
+
+.avatar-actions {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    display: flex;
+    gap: 5px;
+}
+
+.edit-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--white);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    color: var(--primary);
+}
+
+.edit-avatar:hover {
+    transform: scale(1.1);
+    background: var(--light);
+}
+
+.avatar-preview {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.avatar-preview.active {
+    display: flex;
+}
+
+.avatar-preview-content {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 30px;
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+}
+
+.avatar-preview-img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 20px auto;
+    border: 3px solid var(--primary);
+}
+
+.avatar-cropper {
+    width: 100%;
+    height: 300px;
+    background: var(--light);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 20px 0;
+}
+
+.avatar-cropper img {
+    max-width: 100%;
+}
+
+.crop-controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.crop-controls button {
+    padding: 8px 16px;
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+/* ===== NAVBAR ===== */
+.navbar {
+    background: var(--white);
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 15px 0;
+}
+
+.navbar .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.nav-brand i {
+    font-size: 1.8rem;
+}
+
+.nav-links {
+    display: flex;
+    gap: 5px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    color: var(--gray);
+    text-decoration: none;
+    border-radius: var(--radius);
+    transition: var(--transition);
+    font-weight: 500;
+}
+
+.nav-link:hover {
+    background: var(--light);
+    color: var(--primary);
+}
+
+.nav-link.active {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.nav-search {
+    flex: 1;
+    max-width: 400px;
+}
+
+.search-container {
+    display: flex;
+    background: var(--light);
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 2px solid var(--border);
+}
+
+.search-container input {
+    flex: 1;
+    padding: 10px 15px;
+    border: none;
+    background: none;
+    outline: none;
+}
+
+.search-container button {
+    padding: 0 20px;
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    cursor: pointer;
+}
+
+.nav-user {
+    position: relative;
+}
+
+.user-dropdown {
+    position: relative;
+}
+
+.user-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px 16px;
+    border-radius: var(--radius);
+    transition: var(--transition);
+}
+
+.user-btn:hover {
+    background: var(--light);
+}
+
+.avatar-initials {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    min-width: 200px;
+    margin-top: 10px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: var(--transition);
+    z-index: 1000;
+}
+
+.user-dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-menu a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    color: var(--dark);
+    text-decoration: none;
+    transition: var(--transition);
+    border-bottom: 1px solid var(--border);
+}
+
+.dropdown-menu a:last-child {
+    border-bottom: none;
+}
+
+.dropdown-menu a:hover {
+    background: var(--light);
+    color: var(--primary);
+}
+
+.divider {
+    height: 1px;
+    background: var(--border);
+    margin: 8px 0;
+}
+
+/* ===== PROFILE PAGE MEDIA QUERIES ===== */
+
+/* Large tablets and small desktops */
+@media (max-width: 992px) {
+    .profile-header-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+    
+    .profile-stats {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+    
+    .profile-stat {
+        min-width: 120px;
+    }
+    
+    .edit-profile-form,
+    .activity-container,
+    .bookmarks-container {
+        padding: 20px;
+    }
+    
+    .posts-grid {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+    }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+    .profile-header {
+        padding: 30px 20px;
+    }
+    
+    .profile-tabs {
+        flex-direction: column;
+    }
+    
+    .profile-tab {
+        min-width: 100%;
+        justify-content: flex-start;
+        padding: 15px;
+        border-radius: 0;
+        border-bottom: 1px solid var(--border);
+    }
+    
+    .profile-tab:last-child {
+        border-bottom: none;
+    }
+    
+    .profile-tab.active::after {
+        display: none;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .social-links {
+        grid-template-columns: 1fr;
+    }
+    
+    .activity-filters {
+        flex-direction: column;
+    }
+    
+    .activity-filters .filter-select {
+        width: 100%;
+    }
+    
+    .danger-item {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .danger-item button {
+        align-self: center;
+    }
+    
+    .form-actions {
+        flex-direction: column-reverse;
+        gap: 10px;
+    }
+    
+    .form-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    /* Profile avatar on mobile */
+    .avatar-large {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .avatar-initials {
+        font-size: 2.5rem;
+    }
+    
+    /* Stats on mobile */
+    .profile-stats {
+        gap: 15px;
+    }
+    
+    .stat-count {
+        font-size: 1.5rem;
+    }
+    
+    .stat-label {
+        font-size: 0.8rem;
+    }
+}
+
+/* Large phones */
+@media (max-width: 576px) {
+    .profile-header {
+        padding: 25px 15px;
+        margin-bottom: 20px;
+    }
+    
+    .profile-info h1 {
+        font-size: 1.8rem;
+    }
+    
+    .profile-info p {
+        font-size: 1rem;
+    }
+    
+    .profile-stats {
+        gap: 10px;
+    }
+    
+    .profile-stat {
+        min-width: 100px;
+    }
+    
+    .stat-count {
+        font-size: 1.3rem;
+    }
+    
+    .edit-profile-form,
+    .activity-container,
+    .bookmarks-container {
+        padding: 15px;
+        margin: 0 -10px;
+        border-radius: 0;
+        box-shadow: none;
+        border: 1px solid var(--border);
+    }
+    
+    .form-section {
+        padding-bottom: 15px;
+        margin-bottom: 20px;
+    }
+    
+    .form-section h3 {
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+    }
+    
+    /* Avatar preview modal */
+    .avatar-preview-content {
+        width: 95%;
+        padding: 15px;
+    }
+    
+    .avatar-cropper {
+        height: 250px;
+    }
+    
+    .avatar-preview-img {
+        width: 150px;
+        height: 150px;
+    }
+    
+    /* Activity items */
+    .activity-item {
+        padding: 15px;
+        gap: 15px;
+    }
+    
+    .activity-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+    
+    .activity-content h4 {
+        font-size: 1rem;
+    }
+    
+    .activity-time {
+        font-size: 0.8rem;
+    }
+    
+    /* Bookmarks grid */
+    .posts-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .post-card {
+        margin: 0;
+    }
+    
+    /* Navigation specific for profile page */
+    .navbar .container {
+        flex-wrap: wrap;
+    }
+    
+    .nav-search {
+        order: 2;
+        width: 100%;
+        margin-top: 10px;
+    }
+    
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        margin-top: 10px;
+    }
+    
+    .nav-link {
+        padding: 10px 15px;
+        font-size: 0.9rem;
+    }
+    
+    .nav-link i {
+        font-size: 1rem;
+    }
+}
+
+/* Very small phones */
+@media (max-width: 375px) {
+    .profile-header {
+        padding: 20px 10px;
+    }
+    
+    .avatar-large {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .avatar-initials {
+        font-size: 2rem;
+    }
+    
+    .edit-avatar {
+        width: 30px;
+        height: 30px;
+    }
+    
+    .profile-info h1 {
+        font-size: 1.5rem;
+    }
+    
+    .profile-stats {
+        gap: 8px;
+    }
+    
+    .profile-stat {
+        min-width: 80px;
+        padding: 8px;
+    }
+    
+    .stat-count {
+        font-size: 1.2rem;
+    }
+    
+    .form-group label {
+        font-size: 0.9rem;
+    }
+    
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        padding: 10px 12px;
+        font-size: 0.9rem;
+    }
+    
+    .btn {
+        padding: 10px 15px;
+        font-size: 0.9rem;
+    }
+    
+    /* Hide text in nav links on very small screens */
+    .nav-link span {
+        display: none;
+    }
+    
+    .nav-link {
+        padding: 10px;
+        justify-content: center;
+    }
+    
+    .nav-link i {
+        font-size: 1.1rem;
+        margin: 0;
+    }
+}
+
+/* Landscape mode for phones */
+@media (max-height: 600px) and (orientation: landscape) {
+    .profile-header {
+        padding: 15px 20px;
+    }
+    
+    .profile-header-content {
+        flex-direction: row;
+        gap: 15px;
+    }
+    
+    .avatar-large {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .avatar-initials {
+        font-size: 1.8rem;
+    }
+    
+    .profile-info h1 {
+        font-size: 1.4rem;
+        margin-bottom: 3px;
+    }
+    
+    .profile-info p {
+        font-size: 0.9rem;
+        margin-bottom: 10px;
+    }
+    
+    .profile-stats {
+        margin-top: 10px;
+    }
+    
+    .profile-stat {
+        min-width: 70px;
+    }
+    
+    .stat-count {
+        font-size: 1.1rem;
+    }
+    
+    .stat-label {
+        font-size: 0.75rem;
+    }
+    
+    .edit-profile-form {
+        max-height: 60vh;
+        overflow-y: auto;
+    }
+}
+
+/* Print styles for profile page */
+@media print {
+    .navbar,
+    .footer,
+    .profile-tabs,
+    .form-actions,
+    .avatar-actions,
+    .danger-zone button,
+    .activity-filters,
+    .bookmarks-container .page-header button {
+        display: none !important;
+    }
+    
+    .profile-header {
+        background: white !important;
+        color: black !important;
+        border: 2px solid black;
+    }
+    
+    .tab-content {
+        display: block !important;
+        break-inside: avoid;
+    }
+    
+    .edit-profile-form,
+    .activity-container,
+    .bookmarks-container {
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+    }
+    
+    .btn,
+    button,
+    input,
+    textarea,
+    select {
+        border: 1px solid #ccc !important;
+        background: white !important;
+        color: black !important;
+    }
+}
+
+/* Dark mode adjustments for profile page */
+@media (prefers-color-scheme: dark) {
+    @media (max-width: 768px) {
+        .profile-tab {
+            border-bottom-color: #404040;
+        }
+        
+        .edit-profile-form,
+        .activity-container,
+        .bookmarks-container {
+            border-color: #404040;
+        }
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .profile-tab.active {
+        outline: 2px solid #000;
+        outline-offset: -2px;
+    }
+    
+    .edit-avatar {
+        border: 2px solid #000;
+    }
+    
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+        outline: 3px solid #000;
+    }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .profile-tab,
+    .activity-item,
+    .post-card,
+    .avatar-large,
+    .edit-avatar {
+        transition: none !important;
+        animation: none !important;
+    }
+    
+    .tab-content.active {
+        animation: none !important;
+    }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+    .profile-tab {
+        padding: 18px 20px;
+        min-height: 60px;
+    }
+    
+    .edit-avatar {
+        width: 44px;
+        height: 44px;
+    }
+    
+    .action-btn,
+    .btn {
+        min-height: 44px;
+        padding: 12px 20px;
+    }
+    
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        font-size: 16px; /* Prevents iOS zoom */
+        min-height: 44px;
+    }
+    
+    /* Larger tap targets */
+    .nav-link {
+        padding: 15px;
+        min-height: 50px;
+    }
+    
+    .toggle-password {
+        width: 44px;
+        height: 44px;
+    }
+}
+    </style>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="dashboard.html" class="nav-brand">
+                <i class="fas fa-blog"></i>
+                <span>AuraSpace</span>
+            </a>
+            
+            <div class="nav-links">
+                <a href="dashboard.html" class="nav-link">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="my-posts.html" class="nav-link">
+                    <i class="fas fa-file-alt"></i> My Posts
+                </a>
+                <a href="create-post.html" class="nav-link">
+                    <i class="fas fa-plus-circle"></i> Create
+                </a>
+                <a href="profile.html" class="nav-link active">
+                    <i class="fas fa-user"></i> Profile
+                </a>
+            </div>
+            
+            <div class="nav-search">
+                <div class="search-container">
+                    <input type="text" id="globalSearch" placeholder="Search posts...">
+                    <button id="searchBtn"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+            
+            <div class="nav-user">
+                <div class="user-dropdown">
+                    <button class="user-btn">
+                        <div class="avatar-initials" id="userInitials">U</div>
+                        <span id="userName">User</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+                        <a href="my-posts.html"><i class="fas fa-file-alt"></i> My Posts</a>
+                        <div class="divider"></div>
+                        <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="profile-container">
+            <!-- Profile Header -->
+            <div class="profile-header">
+                <div class="profile-header-content">
+                    <div class="profile-avatar">
+    <div class="avatar-large" id="profileAvatar">
+        <img src="" alt="Profile Picture" id="avatarImage" style="display: none;">
+        <span id="avatarInitials">JD</span>
+    </div>
+    <div class="avatar-actions">
+        <button class="edit-avatar" id="changeAvatarBtn">
+            <i class="fas fa-camera"></i>
+        </button>
+        <button class="edit-avatar" id="removeAvatarBtn" style="display: none;">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    <input type="file" id="avatarUpload" accept="image/*" style="display: none;">
+</div>
+                    <div class="profile-info">
+                        <h1 id="profileFullName">John Doe</h1>
+                        <p id="profileUsername">@johndoe</p>
+                        <p id="userBio">Passionate blogger sharing thoughts on technology, programming, and web development.</p>
+                        
+                        <div class="profile-stats">
+                            <div class="profile-stat">
+                                <span class="stat-count" id="postsCount">0</span>
+                                <span class="stat-label">Posts</span>
+                            </div>
+                            <div class="profile-stat">
+                                <span class="stat-count" id="followersCount">0</span>
+                                <span class="stat-label">Followers</span>
+                            </div>
+                            <div class="profile-stat">
+                                <span class="stat-count" id="followingCount">0</span>
+                                <span class="stat-label">Following</span>
+                            </div>
+                            <div class="profile-stat">
+                                <span class="stat-count" id="totalLikes">0</span>
+                                <span class="stat-label">Likes Received</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Tabs -->
+            <div class="profile-tabs">
+                <button class="profile-tab active" data-tab="edit-profile">
+                    <i class="fas fa-user-edit"></i> Edit Profile
+                </button>
+                <button class="profile-tab" data-tab="account-settings">
+                    <i class="fas fa-cog"></i> Account Settings
+                </button>
+                <button class="profile-tab" data-tab="activity">
+                    <i class="fas fa-chart-line"></i> Activity
+                </button>
+                <button class="profile-tab" data-tab="bookmarks">
+                    <i class="fas fa-bookmark"></i> Bookmarks
+                </button>
+            </div>
+
+            <!-- Edit Profile Tab -->
+            <div class="tab-content active" id="edit-profile-tab">
+                <div class="edit-profile-form">
+                    <form id="profileForm">
+                        <div class="form-section">
+                            <h3><i class="fas fa-id-card"></i> Personal Information</h3>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="editFirstName">First Name</label>
+                                    <input type="text" id="editFirstName" value="John" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="editLastName">Last Name</label>
+                                    <input type="text" id="editLastName" value="Doe" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="editUsername">Username</label>
+                                <input type="text" id="editUsername" value="johndoe" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="editBio">Bio</label>
+                                <textarea id="editBio" class="bio-textarea" rows="4">Passionate blogger sharing thoughts on technology, programming, and web development.</textarea>
+                                <small class="char-count">Max 250 characters. <span id="bioCharCount">0/250</span></small>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3><i class="fas fa-link"></i> Social Links</h3>
+                            <div class="social-links">
+                                <div class="social-input">
+                                    <i class="fab fa-twitter"></i>
+                                    <input type="url" id="twitterUrl" placeholder="Twitter profile URL">
+                                </div>
+                                <div class="social-input">
+                                    <i class="fab fa-github"></i>
+                                    <input type="url" id="githubUrl" placeholder="GitHub profile URL">
+                                </div>
+                                <div class="social-input">
+                                    <i class="fab fa-linkedin"></i>
+                                    <input type="url" id="linkedinUrl" placeholder="LinkedIn profile URL">
+                                </div>
+                                <div class="social-input">
+                                    <i class="fas fa-globe"></i>
+                                    <input type="url" id="websiteUrl" placeholder="Personal website URL">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3><i class="fas fa-map-marker-alt"></i> Location</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="country">Country</label>
+                                    <select id="country">
+                                        <option value="">Select Country</option>
+                                        <option value="US" selected>United States</option>
+                                        <option value="UK">United Kingdom</option>
+                                        <option value="CA">Canada</option>
+                                        <option value="AU">Australia</option>
+                                        <option value="IN">India</option>
+                                        <option value="NG">Nigeria</option>
+                                        <option value="GH">Ghana</option>
+                                        <option value="ZA">South Africa</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="city">City</label>
+                                    <input type="text" id="city" placeholder="e.g., New York">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" id="cancelBtn">
+                                <i class="fas fa-times"></i> Cancel
+                            </button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Save Changes
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Account Settings Tab -->
+            <div class="tab-content" id="account-settings-tab">
+                <div class="edit-profile-form">
+                    <div class="form-section">
+                        <h3><i class="fas fa-envelope"></i> Email & Notifications</h3>
+                        
+                        <div class="form-group">
+                            <label for="currentEmail">Current Email</label>
+                            <input type="email" id="currentEmail" value="john@example.com" readonly>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="newEmail">New Email Address</label>
+                            <input type="email" id="newEmail" placeholder="Enter new email">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="checkbox">
+                                <input type="checkbox" id="emailNotifications" checked>
+                                <span>Receive email notifications for new comments</span>
+                            </label>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="checkbox">
+                                <input type="checkbox" id="postNotifications" checked>
+                                <span>Notify me when someone likes my posts</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-lock"></i> Change Password</h3>
+                        
+                        <div class="form-group">
+                            <label for="currentPassword">Current Password</label>
+                            <div class="password-input">
+                                <input type="password" id="currentPassword" placeholder="Enter current password">
+                                <button type="button" class="toggle-password">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="newPassword">New Password</label>
+                            <div class="password-input">
+                                <input type="password" id="newPassword" placeholder="Enter new password">
+                                <button type="button" class="toggle-password">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="confirmNewPassword">Confirm New Password</label>
+                            <div class="password-input">
+                                <input type="password" id="confirmNewPassword" placeholder="Confirm new password">
+                                <button type="button" class="toggle-password">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-exclamation-triangle"></i> Danger Zone</h3>
+                        
+                        <div class="danger-zone">
+                            <div class="danger-item">
+                                <div>
+                                    <h4>Deactivate Account</h4>
+                                    <p>Temporarily disable your account. Your posts will be hidden but not deleted.</p>
+                                </div>
+                                <button type="button" class="btn btn-secondary" id="deactivateBtn">
+                                    <i class="fas fa-user-slash"></i> Deactivate
+                                </button>
+                            </div>
+                            
+                            <div class="danger-item">
+                                <div>
+                                    <h4>Delete Account</h4>
+                                    <p>Permanently delete your account and all your data. This action cannot be undone.</p>
+                                </div>
+                                <button type="button" class="btn btn-danger" id="deleteAccountBtn">
+                                    <i class="fas fa-trash"></i> Delete Account
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelSettingsBtn">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                        <button type="button" class="btn btn-primary" id="saveSettingsBtn">
+                            <i class="fas fa-save"></i> Save Settings
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity Tab -->
+            <div class="tab-content" id="activity-tab">
+                <div class="activity-container">
+                    <div class="activity-filters">
+                        <select id="activityFilter" class="filter-select">
+                            <option value="all">All Activity</option>
+                            <option value="posts">Posts</option>
+                            <option value="comments">Comments</option>
+                            <option value="likes">Likes</option>
+                        </select>
+                        <select id="timeFilter" class="filter-select">
+                            <option value="all">All Time</option>
+                            <option value="today">Today</option>
+                            <option value="week">This Week</option>
+                            <option value="month">This Month</option>
+                        </select>
+                    </div>
+
+                    <div class="activity-list" id="activityList">
+                        <!-- Activity items will be loaded here -->
+                        <div class="empty-state">
+                            <i class="fas fa-chart-line"></i>
+                            <h3>No Activity Yet</h3>
+                            <p>Start interacting with posts to see your activity here.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bookmarks Tab -->
+            <div class="tab-content" id="bookmarks-tab">
+                <div class="bookmarks-container">
+                    <div class="page-header">
+                        <h3><i class="fas fa-bookmark"></i> Bookmarked Posts</h3>
+                        <button class="btn btn-secondary" id="clearBookmarksBtn">
+                            <i class="fas fa-trash"></i> Clear All
+                        </button>
+                    </div>
+
+                    <div class="posts-grid" id="bookmarksContainer">
+                        <!-- Bookmarked posts will be loaded here -->
+                        <div class="empty-state">
+                            <i class="fas fa-bookmark"></i>
+                            <h3>No Bookmarks Yet</h3>
+                            <p>Bookmark posts you want to read later by clicking the bookmark icon.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 AuraSpace. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Profile Script -->
+    <script src="auth.js"></script>
+    <script src="blog.js"></script>
+    <script src="profile.js"></script>
+    <script src="avatar.js"></script>
+</body>
+</html>
